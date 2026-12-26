@@ -1,28 +1,222 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strike Weather</title><meta name="description" content="Strike Weather: a private weather app for iPhone and iPad with live radar, rain heads-ups and a Time Machine.">
+<title>Strike Weather</title>
+<meta name="description" content="Strike Weather: a private weather app for iPhone, iPad and Apple Watch, with live radar, rain alerts, a tornado warning countdown and fifteen free tools for the day you’re having.">
+<meta property="og:title" content="Strike Weather"><meta property="og:description" content="The weather now, and what’s next. A private weather app for iPhone, iPad and Apple Watch.">
+<meta name="theme-color" content="#28609f">
+<link rel="icon" href="icon.png">
 <style>
-:root{--bg:#f6f8fc;--card:#fff;--text:#0d1b3d;--muted:#55627f;--accent:#1554d1;--line:#dbe2f0}
-@media (prefers-color-scheme:dark){:root{--bg:#050b1f;--card:#0c1636;--text:#eef2ff;--muted:#a3b0d0;--accent:#7fb0ff;--line:#1f2c55}}
+/* One sky from morning to night: each section's colors begin where the last one's end. */
+:root{--morning:#28609f;--noon:#336aa3;--rain:#33506b;--storm:#2a2539;--dusk:#4a2c55;--sunset:#93443f;--night:#0d1033;--deep:#04040f;--soft:rgba(255,255,255,.88)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-header img{width:64px;height:64px;border-radius:15px}
-h1{font-size:2rem;margin:0}h2{margin:2rem 0 .4rem;font-size:1.25rem}
-.muted{color:var(--muted)}
-a{color:var(--accent)}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
-footer{margin-top:44px;color:var(--muted);font-size:.9rem}
-</style></head><body><main>
-<header><img src="icon.png" alt="Strike Weather app icon"><div><h1>Strike Weather</h1><div class="muted">A private weather app for iPhone, iPad and Apple Watch</div></div></header>
-<nav><a href="index.html">Home</a><a href="releases.html">Release Notes</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
+html{background:var(--deep)}
+body{margin:0;color:#fff;font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2{font-weight:200;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(3.1rem,8.2vw,6rem);line-height:1}
+h2{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08}
+h3{font-size:1.05rem;font-weight:600;margin:0}
+p{margin:1.1rem 0 0;max-width:34em;text-wrap:pretty}
+.soft{color:var(--soft)}
+.small{font-size:.94rem}
 
-<p>Strike Weather shows what's happening now and what's coming next: a live sky, a 24-hour chart, a week ahead, live radar with lightning and warnings, rain heads-ups, and a Time Machine that goes back to 2001.</p>
-<div class="card"><strong>No account. No ads. No analytics or tracking.</strong><br>Your location is used only to fetch your forecast, and is sent only to the weather service you choose.</div>
-<h2>Learn more</h2>
-<ul><li><a href="https://apps.apple.com/us/app/strike-weather/id6814252639">Download on the App Store</a></li><li><a href="releases.html">Release notes</a></li><li><a href="support.html">Support and contact</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:10px}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.98rem}
 
-<footer>© 2026 Strike Weather. Weather data: Apple Weather, National Weather Service and NOAA, MET Norway (CC BY 4.0), NASA POWER, and, with your own API key, Tomorrow.io, OpenWeather, and WeatherAPI.com.</footer>
-</main></body></html>
+.morning{background:linear-gradient(var(--morning),var(--noon));overflow:hidden}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.morning .split{padding-top:56px;align-items:start}
+.hero{padding:56px 0 72px}
+.hero p{font-size:1.2rem}
+.hero .small{font-size:1rem}
+.get{display:inline-block;margin-top:2rem;padding:.85rem 1.6rem;border-radius:999px;background:#fff;color:#123f73;font-weight:600;text-decoration:none}
+.get:hover{background:#e4effb}
+/* The phones fade into the sky below them. */
+.phone{width:min(330px,100%);margin:0 auto;border:7px solid #1d2632;border-bottom:0;border-radius:52px 52px 0 0;overflow:hidden;align-self:end;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+
+.rain{background:linear-gradient(var(--noon),var(--rain) 45%);overflow:hidden}
+.rain .split{padding-top:104px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+.rain .words{padding:88px 0}
+.rain .phone{order:-1}
+
+.storm{background:linear-gradient(var(--rain),var(--storm) 40%)}
+.storm .split{padding-top:104px;padding-bottom:104px}
+.cards{display:grid;gap:18px}
+.card{container-type:inline-size}
+.card img{width:100%;border-radius:8cqw}
+.storm .cards .card:last-child{width:78%;margin-left:auto}
+
+.dusk{background:linear-gradient(var(--storm),var(--dusk) 38%,var(--sunset));padding:104px 0 112px}
+.dusk .split{align-items:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px;align-items:start}
+.pair div{display:grid;gap:18px}
+.tools{columns:3;column-gap:48px;margin:56px 0 0;padding:0;list-style:none}
+.tools li{break-inside:avoid;margin:0 0 1.15rem;line-height:1.45}
+.tools b{display:block;font-weight:600}
+
+.night{background:linear-gradient(var(--sunset),var(--dusk) 12%,var(--night) 38%,var(--deep));padding:104px 0 56px}
+.watches{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.watch{width:min(208px,48%);padding:5px 5px 9px;border:5px solid #1a1c26;border-radius:22%/18.5%;overflow:hidden;background:#000}
+.watch img{border-radius:13%/11%}
+.watch+.watch{margin-top:56px}
+.plus{margin-top:128px}
+.plus .split{align-items:start;grid-template-columns:1fr 1fr;margin-top:40px}
+.plus ul{margin:.8rem 0 0;padding-left:1.15rem}
+.plus li{margin:.45rem 0;line-height:1.5}
+.private{margin-top:128px}
+footer{margin-top:112px;color:rgba(255,255,255,.72);font-size:.88rem;line-height:1.6}
+footer p{max-width:none}
+
+@media (max-width:760px){
+body{font-size:17px}
+.brand{flex-basis:100%}
+.split,.rain .split,.plus .split{grid-template-columns:minmax(0,1fr)}
+.morning .split{padding-top:16px;gap:0}
+.hero{padding:40px 0 48px}
+.phone{width:min(290px,82%)}
+.morning .phone{max-height:520px}
+.rain .split,.storm .split{padding-top:80px}
+.rain .split{gap:40px}
+.rain .words{padding:0}
+.rain .phone{order:0}
+.storm .split{padding-bottom:80px}
+.dusk{padding:80px 0 88px}
+.pair{grid-template-columns:minmax(0,1fr)}
+.tools{columns:1;margin-top:44px}
+.night{padding-top:88px}
+.plus,.private{margin-top:96px}
+}
+@media (min-width:761px) and (max-width:980px){.tools{columns:2}}
+</style></head><body>
+
+<div class="morning"><div class="wrap">
+<header class="top">
+<div class="brand"><img src="icon.png" alt="" width="44" height="44">Strike Weather</div>
+<nav aria-label="Site"><a href="releases.html">Release Notes</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
+</header>
+<main class="split">
+<div class="hero">
+<h1>The weather now, and what’s next</h1>
+<p>A private weather app for iPhone, iPad and Apple Watch. See the next 48 hours and 10 days ahead, under a sky that matches the one outside.</p>
+<a class="get" href="https://apps.apple.com/us/app/strike-weather/id6814252639">Download on the App Store</a>
+<p class="small soft">Free, with optional extras in Strike+. No account, no ads and no tracking. Needs iOS 26 or later.</p>
+</div>
+<div class="phone"><img src="images/weather.jpg" width="720" height="1561" alt="The weather page in Strike Weather: 48 degrees and cloudy in Madison, with rain likely from 10 AM and the next hours below."></div>
+</main>
+</div></div>
+
+<section class="rain"><div class="wrap split">
+<div class="words">
+<h2>Know before it rains</h2>
+<p>A banner says when rain or snow will start, how heavy it will be and how long it lasts. Turn on rain alerts to hear 5 to 30 minutes ahead, and commute alerts to hear before you leave.</p>
+<p>The radar goes two hours back and up to a week ahead. Tap a storm to see where it’s headed. Add warnings, lightning, hurricanes, snow and ice totals, rivers or heat risk to the map.</p>
+<p class="small soft">Live radar covers the US, Canada and Germany. Warnings on the map cover the US.</p>
+</div>
+<div class="phone"><img src="images/radar.jpg" width="720" height="1561" loading="lazy" alt="The radar in Strike Weather, with a band of rain crossing Minnesota toward Duluth."></div>
+</div></section>
+
+<section class="storm"><div class="wrap split">
+<div>
+<h2>When a warning covers you</h2>
+<p>When a Tornado Warning or Severe Thunderstorm Warning covers where you are, open Strike Weather and a countdown stays on your Lock Screen with what to do now. It works with US warnings, and it’s free for everyone.</p>
+<p>Save a Storm Plan with where you’ll shelter and what to bring, so it’s there when you need it. Get severe weather alerts for your home and favorites too, up to 12 places.</p>
+<p class="small soft">Alerts can arrive late, and none of this replaces Emergency Alerts or a weather radio. In an emergency, follow your local authorities.</p>
+</div>
+<div class="cards">
+<div class="card"><img src="images/warning.jpg" width="900" height="385" loading="lazy" alt="A Tornado Warning on the Lock Screen with 35 minutes 49 seconds left: take shelter now in a basement, or a small room in the middle of the lowest floor, away from windows."></div>
+<div class="card"><img src="images/storm-plan.jpg" width="760" height="406" loading="lazy" alt="Storm Plan: in a tornado, the hall bathroom on the first floor is where you’ll go."></div>
+</div>
+</div></section>
+
+<section class="dusk"><div class="wrap">
+<h2>Tools for the day you’re having</h2>
+<p>Spotlight has fifteen tools, all free. The ones that matter today come to the top of your weather page.</p>
+<div class="pair">
+<div>
+<div class="card"><img src="images/snow-day.jpg" width="760" height="413" loading="lazy" alt="Snow Day Odds for tomorrow: 98 percent. Pack the sled."></div>
+<div class="card"><img src="images/lightning-timer.jpg" width="760" height="522" loading="lazy" alt="Lightning Timer: 4 minutes 15 seconds left to wait after the last lightning nearby. Stay inside."></div>
+</div>
+<div>
+<div class="card"><img src="images/black-ice.jpg" width="760" height="374" loading="lazy" alt="Black Ice Watch: likely tonight. Wet roads should freeze around 8 PM, bridges first."></div>
+<div class="card"><img src="images/stargazing.jpg" width="760" height="458" loading="lazy" alt="Stargazing Score tonight: 5 out of 10, worth a look."></div>
+</div>
+</div>
+<ul class="tools">
+<li><b>Snow Day Odds</b>The chance schools close tomorrow</li>
+<li><b>Black Ice Watch</b>When wet roads could freeze</li>
+<li><b>Frostbite Timer</b>How long bare skin has in bitter cold</li>
+<li><b>Storm Plan</b>Where to go and what to bring in a tornado</li>
+<li><b>Lightning Timer</b>The 30-minute wait after lightning or thunder</li>
+<li><b>Sunset Score</b>How colorful tonight’s sunset will be</li>
+<li><b>Stargazing Score</b>How good tonight is for stars</li>
+<li><b>Storm Story</b>A recap after a storm passes</li>
+<li><b>Storm Compass</b>Point your phone at the nearest storm</li>
+<li><b>Paw Check</b>Pavement heat and limits for dogs</li>
+<li><b>Garden</b>Frost, watering and your planting zone</li>
+<li><b>Calendar Weather</b>The forecast for your events</li>
+<li><b>Pressure</b>Fast pressure changes, and a log for how you felt</li>
+<li><b>Beat the Forecast</b>Guess tomorrow’s weather against Strike</li>
+<li><b>Your Year in Weather</b>Your year, recapped in December</li>
+</ul>
+</div></section>
+
+<section class="night"><div class="wrap">
+<div class="split">
+<div>
+<h2>On your wrist and Home Screen</h2>
+<p>Strike Weather for Apple Watch has the temperature, rain on the way, radar, the week ahead and complications for any of your places. It’s part of Strike+.</p>
+<p>Home Screen widgets for your weather, your places and Spotlight are free.</p>
+</div>
+<div class="watches">
+<div class="watch"><img src="images/watch-now.jpg" width="416" height="496" loading="lazy" alt="Strike Weather on Apple Watch: 23 degrees with light snow in Raton, and a Winter Storm Warning until Sunday at 5 PM."></div>
+<div class="watch"><img src="images/watch-radar.jpg" width="416" height="496" loading="lazy" alt="The radar on Apple Watch, with rain around Seattle."></div>
+</div>
+</div>
+
+<div class="plus">
+<h2>What’s free, and what Strike+ adds</h2>
+<div class="split">
+<div>
+<h3>Free for everyone</h3>
+<ul>
+<li>The forecast, radar and warnings on the map</li>
+<li>Rain, commute and severe weather alerts</li>
+<li>The warning countdown on your Lock Screen</li>
+<li>All fifteen Spotlight tools</li>
+<li>Weather, Places and Spotlight widgets</li>
+<li>Your choice of weather source, including your country’s official service where the app has it</li>
+</ul>
+</div>
+<div>
+<h3>With Strike+</h3>
+<ul>
+<li>Strike Weather for Apple Watch</li>
+<li>Ask: weather questions answered on your device by Apple Intelligence</li>
+<li>Weather Along the Drive: your route, timed to when you’ll get there</li>
+<li>Lightning Alerts, and rain and snow Live Activities</li>
+<li>Strike Select, a forecast blended from several sources, and the Forecast Scorecard</li>
+<li>Time Machine: the weather on any date back to 2001</li>
+<li>More map layers, the radar widget and Lock Screen gauges</li>
+</ul>
+<p class="small soft">For you or your family: monthly, yearly or a one-time purchase.</p>
+</div>
+</div>
+</div>
+
+<div class="private">
+<h2>Private by design</h2>
+<p>No account. No ads. No analytics or tracking. Your location goes only to the weather and map services you use. Settings and favorites sync through your own iCloud. The <a href="privacy.html">Privacy Policy</a> has the details.</p>
+<a class="get" href="https://apps.apple.com/us/app/strike-weather/id6814252639">Download on the App Store</a>
+</div>
+
+<footer>
+<p>Weather data: Apple Weather, National Weather Service and NOAA, MET Norway (CC BY 4.0), ECMWF (CC BY 4.0), NASA, and the national weather services of Canada, Germany, Sweden, Finland, Denmark and Hong Kong. The <a href="releases.html">Release Notes</a> page has the full list.</p>
+<p>© 2026 Strike Weather</p>
+</footer>
+</div></section>
+</body></html>
