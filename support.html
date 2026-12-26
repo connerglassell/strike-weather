@@ -1,34 +1,80 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strike Weather Support</title><meta name="description" content="Strike Weather: a private weather app for iPhone and iPad with live radar, rain heads-ups and a Time Machine.">
+<title>Strike Weather Support</title><meta name="description" content="Strike Weather: a private weather app for iPhone, iPad and Apple Watch with live radar, rain heads-ups and a Time Machine.">
+<link rel="icon" href="icon.png">
 <style>
-:root{--bg:#f6f8fc;--card:#fff;--text:#0d1b3d;--muted:#55627f;--accent:#1554d1;--line:#dbe2f0}
-@media (prefers-color-scheme:dark){:root{--bg:#050b1f;--card:#0c1636;--text:#eef2ff;--muted:#a3b0d0;--accent:#7fb0ff;--line:#1f2c55}}
+/* The home page's sky on top, then a calm page for reading, light or dark. */
+:root{color-scheme:light dark;--sky:#28609f;--sky2:#336aa3;--bg:#f3f7fc;--text:#10233d;--muted:#4b5d78;--accent:#1c5696;--line:#d3deeb;--pill:#1c5696;--pilltext:#fff}
+@media (prefers-color-scheme:dark){:root{--sky:#214f86;--sky2:#172f62;--bg:#080b20;--text:#e8eefb;--muted:#a9b6d3;--accent:#93c0f3;--line:#212a4e;--pill:#fff;--pilltext:#123f73}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-header img{width:64px;height:64px;border-radius:15px}
-h1{font-size:2rem;margin:0}h2{margin:2rem 0 .4rem;font-size:1.25rem}
+html{background:var(--bg)}
+body{margin:0;color:var(--text);font:18px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.sky{color:#fff;padding-bottom:150px;background:linear-gradient(var(--sky),var(--sky2) calc(100% - 140px),var(--bg))}
+.sky a{color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:24px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;line-height:1.35}
+.brand img{display:block;width:44px;height:44px;border-radius:10px}
+.brand b{display:block;font-weight:600}
+.brand span{display:block;font-size:.86rem;color:rgba(255,255,255,.9)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.98rem}
+.top nav [aria-current]{text-decoration-thickness:3px}
+h1,h2{font-weight:200;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.9rem,7vw,5rem);line-height:1;margin-top:64px}
+.sky p{margin:1.2rem 0 0;max-width:36em;text-wrap:pretty}
+/* Headings on the left, reading on the right; the heading stays in view beside long text. */
+.part{display:grid;grid-template-columns:15rem minmax(0,1fr);column-gap:56px;padding:44px 0 52px;border-top:1px solid var(--line)}
+.part:first-child{border-top:0;padding-top:8px}
+.part>*{grid-column:2;max-width:42rem}
+.part>h2{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:24px;font-size:2rem;line-height:1.15}
+.part p{margin:0 0 1.5rem;text-wrap:pretty}
+.part p:last-child{margin-bottom:0}
 .muted{color:var(--muted)}
-a{color:var(--accent)}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
-footer{margin-top:44px;color:var(--muted);font-size:.9rem}
-</style></head><body><main>
-<header><img src="icon.png" alt="Strike Weather app icon"><div><h1>Strike Weather</h1><div class="muted">A private weather app for iPhone, iPad and Apple Watch</div></div></header>
-<nav><a href="index.html">Home</a><a href="releases.html">Release Notes</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
-
+.sky .muted{color:rgba(255,255,255,.92)}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:32px 0 64px;color:var(--muted);font-size:.88rem;line-height:1.6}
+.forms{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 1.5rem}
+.forms p{margin:0}
+.forms a{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;background:var(--pill);color:var(--pilltext);text-decoration:none}
+.forms a:hover{text-decoration:underline}
+.forms strong{font-weight:600}
+.card{margin:0 0 1.9rem}
+.card:last-child{margin-bottom:0}
+.card strong{font-weight:600}
+@media (max-width:760px){
+body{font-size:17px}
+.brand{flex-basis:100%}
+h1{margin-top:44px}
+.top nav{gap:6px 14px;font-size:.92rem}
+.part{display:block;padding:36px 0 40px}
+.part>h2{position:static;margin-bottom:1rem}
+}
+</style></head><body>
+<div class="sky"><div class="wrap">
+<header class="top">
+<div class="brand"><img src="icon.png" alt="Strike Weather app icon" width="44" height="44"><div><b>Strike Weather</b><span>A private weather app for iPhone, iPad and Apple Watch</span></div></div>
+<nav aria-label="Site"><a href="index.html">Home</a><a href="releases.html">Release Notes</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy Policy</a></nav>
+</header>
+<h1>Support</h1>
+</div></div>
+<div class="wrap">
+<main>
+<section class="part">
 <h2>Need help?</h2>
 <p>Found a problem, or have an idea for the app? Send it with one of these short forms and I'll take a look:</p>
-<p><a href="https://tally.so/r/RGEOZP"><strong>Report a Bug</strong></a></p>
-<p><a href="https://tally.so/r/lbJXXv"><strong>Request a Feature</strong></a></p>
+<div class="forms"><p><a href="https://tally.so/r/RGEOZP"><strong>Report a Bug</strong></a></p><p><a href="https://tally.so/r/lbJXXv"><strong>Request a Feature</strong></a></p></div>
 <p class="muted">No account needed. The forms are run by Tally, and what you type goes to Tally and to me. The same buttons are in the app under Settings.</p>
+</section>
+<section class="part">
 <h2>Common questions</h2>
 <div class="card"><strong>The weather won't load.</strong><br>Check your connection and pull down to refresh. If you're using Tomorrow.io, OpenWeather, or WeatherAPI.com, check that your API key is saved (Settings → Weather Data). A brand-new OpenWeather key can take a couple of hours to start working.</div>
-<div class="card"><strong>Why is the radar blank?</strong><br>Radar and warnings cover the United States. Lightning and satellite cover the Americas. Elsewhere those layers are empty.</div>
+<div class="card"><strong>Why is the radar blank?</strong><br>Radar covers the United States, Canada and Germany, and warnings cover the United States. Lightning covers the Americas. Satellite covers the Americas, East Asia, Australia and the western Pacific. Elsewhere those layers are empty.</div>
 <div class="card"><strong>Rain alerts arrive late or not at all.</strong><br>Alerts are best effort. iOS decides when the app may check for rain in the background, so open the app now and then, and check that Background App Refresh and notifications are on for Strike Weather in your device's Settings.</div>
 <div class="card"><strong>How do I use Tomorrow.io, OpenWeather, or WeatherAPI.com?</strong><br>In Settings, choose the source and follow the links to get a free API key, then paste it in. It's stored in your device's Keychain only.</div>
+</section>
+</main>
 
-<footer>© 2026 Strike Weather. Weather data: Apple Weather, National Weather Service and NOAA (including NEXRAD radar and the HRRR model via NOAA Open Data on AWS), MET Norway (CC BY 4.0), NASA POWER, Environment and Climate Change Canada (Open Government Licence – Canada), Deutscher Wetterdienst (through Bright Sky), SMHI (CC BY 4.0), the Finnish Meteorological Institute (CC BY 4.0), NASA FIRMS, the US EPA (UV index), the Tennessee Division of Forestry, Texas A&amp;M Forest Service, Florida Forest Service, Oklahoma Forestry Services, Mississippi Forestry Commission, Arkansas Department of Agriculture Forestry Division, Washington Department of Natural Resources, Bureau of Land Management and US Census Bureau (burn bans), and, with your own API key, Tomorrow.io, OpenWeather and WeatherAPI.com.</footer>
-</main></body></html>
+<footer>© 2026 Strike Weather. Weather data: Apple Weather, National Weather Service and NOAA (including NEXRAD radar and the HRRR model via NOAA Open Data on AWS), MET Norway (CC BY 4.0), NASA POWER, Environment and Climate Change Canada (Open Government Licence – Canada), Deutscher Wetterdienst (through Bright Sky), SMHI (CC BY 4.0), the Finnish Meteorological Institute (CC BY 4.0), the Danish Meteorological Institute (DMI, CC BY 4.0), the Hong Kong Observatory, ECMWF (CC BY 4.0), the Joint Typhoon Warning Center, NASA GIBS (including Japan’s Himawari satellite), NASA FIRMS, the National Interagency Fire Center, the U.S. Geological Survey, the US EPA (UV index), the Tennessee Division of Forestry, Texas A&amp;M Forest Service, Florida Forest Service, Oklahoma Forestry Services, Mississippi Forestry Commission, Arkansas Department of Agriculture Forestry Division, Washington Department of Natural Resources, Bureau of Land Management and US Census Bureau (burn bans), and, with your own API key, Tomorrow.io, OpenWeather and WeatherAPI.com.</footer>
+</div>
+</body></html>

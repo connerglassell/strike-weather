@@ -1,27 +1,66 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strike Weather Privacy Policy</title><meta name="description" content="Strike Weather: a private weather app for iPhone, iPad and Android with live radar, rain heads-ups and a Time Machine.">
+<title>Strike Weather Privacy Policy</title><meta name="description" content="Strike Weather: a private weather app for iPhone, iPad, Apple Watch and Android with live radar, rain heads-ups and a Time Machine.">
+<link rel="icon" href="icon.png">
 <style>
-:root{--bg:#f6f8fc;--card:#fff;--text:#0d1b3d;--muted:#55627f;--accent:#1554d1;--line:#dbe2f0}
-@media (prefers-color-scheme:dark){:root{--bg:#050b1f;--card:#0c1636;--text:#eef2ff;--muted:#a3b0d0;--accent:#7fb0ff;--line:#1f2c55}}
+/* The home page's sky on top, then a calm page for reading, light or dark. */
+:root{color-scheme:light dark;--sky:#28609f;--sky2:#336aa3;--bg:#f3f7fc;--text:#10233d;--muted:#4b5d78;--accent:#1c5696;--line:#d3deeb;--pill:#1c5696;--pilltext:#fff}
+@media (prefers-color-scheme:dark){:root{--sky:#214f86;--sky2:#172f62;--bg:#080b20;--text:#e8eefb;--muted:#a9b6d3;--accent:#93c0f3;--line:#212a4e;--pill:#fff;--pilltext:#123f73}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-header img{width:64px;height:64px;border-radius:15px}
-h1{font-size:2rem;margin:0}h2{margin:2rem 0 .4rem;font-size:1.25rem}
+html{background:var(--bg)}
+body{margin:0;color:var(--text);font:18px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.sky{color:#fff;padding-bottom:150px;background:linear-gradient(var(--sky),var(--sky2) calc(100% - 140px),var(--bg))}
+.sky a{color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:24px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;line-height:1.35}
+.brand img{display:block;width:44px;height:44px;border-radius:10px}
+.brand b{display:block;font-weight:600}
+.brand span{display:block;font-size:.86rem;color:rgba(255,255,255,.9)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.98rem}
+.top nav [aria-current]{text-decoration-thickness:3px}
+h1,h2{font-weight:200;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.9rem,7vw,5rem);line-height:1;margin-top:64px}
+.sky p{margin:1.2rem 0 0;max-width:36em;text-wrap:pretty}
+/* Headings on the left, reading on the right; the heading stays in view beside long text. */
+.part{display:grid;grid-template-columns:15rem minmax(0,1fr);column-gap:56px;padding:44px 0 52px;border-top:1px solid var(--line)}
+.part:first-child{border-top:0;padding-top:8px}
+.part>*{grid-column:2;max-width:42rem}
+.part>h2{grid-column:1;grid-row:1/span 60;align-self:start;position:sticky;top:24px;font-size:2rem;line-height:1.15}
+.part p{margin:0 0 1.5rem;text-wrap:pretty}
+.part p:last-child{margin-bottom:0}
 .muted{color:var(--muted)}
-a{color:var(--accent)}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
-footer{margin-top:44px;color:var(--muted);font-size:.9rem}
-</style></head><body><main>
-<header><img src="icon.png" alt="Strike Weather app icon"><div><h1>Strike Weather</h1><div class="muted">A private weather app for iPhone, iPad and Android</div></div></header>
-<nav><a href="index.html">Home</a><a href="releases.html">Release Notes</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
-
+.sky .muted{color:rgba(255,255,255,.92)}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:32px 0 64px;color:var(--muted);font-size:.88rem;line-height:1.6}
+/* Each topic's opening words become its heading. */
+.part p>strong:first-child{display:block;font-weight:600;font-size:1.08rem;margin-bottom:.2rem}
+[id]{scroll-margin-top:24px}
+@media (max-width:760px){
+body{font-size:17px}
+.brand{flex-basis:100%}
+h1{margin-top:44px}
+.top nav{gap:6px 14px;font-size:.92rem}
+.part{display:block;padding:36px 0 40px}
+.part>h2{position:static;margin-bottom:1rem}
+}
+</style></head><body>
+<div class="sky"><div class="wrap">
+<header class="top">
+<div class="brand"><img src="icon.png" alt="Strike Weather app icon" width="44" height="44"><div><b>Strike Weather</b><span>A private weather app for iPhone, iPad, Apple Watch and Android</span></div></div>
+<nav aria-label="Site"><a href="index.html">Home</a><a href="releases.html">Release Notes</a><a href="support.html">Support</a><a href="privacy.html" aria-current="page">Privacy Policy</a></nav>
+</header>
+<h1>Privacy Policy</h1>
 <p class="muted">Last updated: December 23, 2026</p>
+</div></div>
+<div class="wrap">
+<main>
+<section class="part">
 <p>Strike Weather shows you the weather. It has no accounts, no ads and no analytics, and the developer runs no server that receives your data.</p>
 <p>This policy covers Strike Weather for iPhone, iPad and Apple Watch, up to version 1.9, and Strike Weather for Android. The details below describe the iPhone, iPad and Apple Watch app, so they name Apple services; the section <a href="#android">Strike Weather for Android</a> says what is different on Android.</p>
+</section>
+<section class="part">
 <h2>What the app uses</h2>
 <p><strong>Your location.</strong> With your permission, the app uses your location while it is open to get the forecast for where you are. Your coordinates, rounded to about 10 meters, are sent to the weather service you have chosen in Settings to fetch the forecast: Apple Weather, the National Weather Service (US), Environment and Climate Change Canada, Germany's Deutscher Wetterdienst (through Bright Sky), Sweden's SMHI, the Finnish Meteorological Institute, MET Norway, or, with your own key, Tomorrow.io, OpenWeather or WeatherAPI.com. The default is Automatic: it uses Apple Weather. If Apple Weather can't be reached, it uses the official service for the country you're in, which the app works out on your phone from rough outlines of each country (a place elsewhere is never sent to them), and then MET Norway. If you have Strike+ and choose the Strike Select source, each refresh sends the same rounded coordinates to the official national weather service for that country (where one is built in), Apple Weather and MET Norway at once, and combines their answers on your device. In Denmark it also asks the Danish Meteorological Institute (DMI), which receives your coordinates rounded to about a kilometer, and in Hong Kong it also asks the Hong Kong Observatory, which sends everyone the same data and receives no location. When the National Weather Service is providing your forecast, the name of the nearest town (not your coordinates) also goes to the US Environmental Protection Agency for its UV index forecast. If the weather service you've chosen sends an alert for a place in the United States without its details, the rounded coordinates also go to the National Weather Service to get them. Your coordinates also go to Apple Maps, to find the name of the place you're in. The other services that receive a location, for a feature that needs one, are named in the sections below; your location is not sent anywhere else. The app keeps your last position, rounded to about a mile, on your device only, so the widgets still work when they can't find you; it is cleared if you turn off the app's location access, and it is never synced.</p>
 <p><strong>The last forecast.</strong> So the weather page opens at once, even with no signal, the app keeps the last forecast for where you are and for your home address on your device only, with the location rounded to about a mile. It is never synced and isn't used after 12 hours. The one for where you are is deleted if you turn off the app's location access, and Reset All Settings deletes both.</p>
@@ -55,6 +94,8 @@ footer{margin-top:44px;color:var(--muted);font-size:.9rem}
 <p><strong>Feedback, reviews and the beta.</strong> Request a Feature, Report a Bug and Request a City open forms on Tally in your browser, Rate Strike Weather opens the App Store, Join the Beta opens TestFlight, and the developer link opens X. The app sends them nothing. The app counts the days you've used it, on your device only, to decide when to ask whether you'd like to rate it. Anything you type into a form goes to Tally and to the developer, and each service has its own privacy policy.</p>
 <p><strong>Your own API keys (optional).</strong> If you choose Tomorrow.io, OpenWeather or WeatherAPI.com, you paste your own free API key. It is kept in your device's Keychain (this device only) and is sent only to that service.</p>
 <p><strong>Settings sync.</strong> Your preferences — your units, weather source, where the weather page opens, map layers, your favorite layers and whether your saved places show on the map, the radar's wind style, radar product and site, the rain and snow Live Activity, the snowfall Live Activity and the warning countdown on or off, alerts for saved places on or off, your Storm Plan, the Lightning Timer notification on or off, how the weather page is laid out, the Graph or Pictures choice, the sun and moon style, which alerts are on and their times, levels and place, Light Map and the 3D globe, Ask's About You answers, your saved Favorite places, your home address, the achievements you've unlocked and your progress toward them (saved as the time each was unlocked), which sections and Conditions you show and their order, your Dynamic City Background, holiday decorations, whether you've left a tip, Ask's voice and whether it is on, your quiet hours, and your Spotlight choices (which tools you hide, which of their alerts are on, your dog's size, how used to snow your area is, how much water your garden needs and how big a pressure swing to alert you about) — sync between your devices through your private iCloud account. Your location, recent searches, recent drives, Ask conversations, weather diary, calendar events, game scores, pressure log, Snow Day Odds history, the Lightning Timer itself, forecast scorecard and API keys are never synced. To remove it all, use Settings &rsaquo; Delete iCloud Data: it deletes your synced preferences, About You answers, home address, Favorite places and achievements from your iCloud account and puts the app back to its defaults on that device, and your other devices reset the next time they sync. Your API keys stay in the Keychain.</p>
+</section>
+<section class="part">
 <h2 id="android">Strike Weather for Android</h2>
 <p>The Android app works the same way as the iPhone app: no accounts, no ads, no analytics, no crash-reporting service, and no server run by the developer. It handles your data as described above, with these differences. If your version of the Android app doesn't have a feature described above, nothing is sent for it.</p>
 <p><strong>Your location.</strong> With your permission (approximate or precise, as you choose in Android's prompt), the app uses your location while it is open. Coordinates are rounded and sent to the weather service you have chosen, as described under Your location above. Apple Weather is not part of the Android app: the default, Automatic, uses the official national weather service for the country you are in (the National Weather Service, Environment and Climate Change Canada, the Deutscher Wetterdienst through Bright Sky, SMHI or the Finnish Meteorological Institute), and MET Norway everywhere else or if that service can't be reached. Strike Select (beta) with Strike+ combines the national service and MET Norway on your device. Your last position, rounded to about a mile, is kept on your device only so alerts and widgets can work when the app is closed; it is cleared when you turn those off or remove the app's location access, and it is excluded from Android's cloud backup.</p>
@@ -66,12 +107,21 @@ footer{margin-top:44px;color:var(--muted);font-size:.9rem}
 <p><strong>Your own API keys (optional).</strong> If you choose Tomorrow.io, OpenWeather or WeatherAPI.com, the key you paste is stored encrypted on your phone, is not included in Android backups or phone-to-phone transfers, and is sent only to that service.</p>
 <p><strong>Feedback.</strong> Request a Feature and Report a Bug open forms on Tally in your browser, as on iPhone. Anything you type into a form goes to Tally and to the developer.</p>
 <p><strong>Not on Android.</strong> Live Activities, Apple Watch, Siri and Shortcuts, TestFlight, iCloud settings sync and Delete iCloud Data are iPhone and iPad features. Your preferences on Android stay on the phone: the app's settings are excluded from Android's cloud backup, and if you move to a new phone with Android's phone-to-phone transfer, your settings can move with it but your API keys do not.</p>
+</section>
+<section class="part">
 <h2>What the app does not do</h2>
 <p>It does not track you, build a profile, show ads, use analytics or crash-reporting services, or share your data with anyone other than the weather, map and data services above, which receive only what is described here. Each of those services has its own privacy policy.</p>
+</section>
+<section class="part">
 <h2>Children</h2>
 <p>The app is suitable for all ages and collects no personal information about anyone.</p>
+</section>
+<section class="part">
 <h2>Changes and contact</h2>
 <p>If this policy changes, the new version will appear at this address, with a new date. Questions: please <a href="https://github.com/connerglassell/strike-weather/issues/new">open an issue</a> or see the <a href="support.html">support page</a>.</p>
+</section>
+</main>
 
 <footer>© 2026 Strike Weather. Weather data: Apple Weather, National Weather Service and NOAA (including NEXRAD radar, MRMS and the HRRR and GFS models via NOAA Open Data on AWS, the Storm Prediction Center, Weather Prediction Center, Climate Prediction Center, Space Weather Prediction Center, National Data Buoy Center, Tides &amp; Currents and the Regional Climate Centers), MET Norway (CC BY 4.0), ECMWF (CC BY 4.0), the Danish Meteorological Institute (CC BY 4.0), the Hong Kong Observatory, the Joint Typhoon Warning Center, NASA POWER, NASA GIBS, Environment and Climate Change Canada (Open Government Licence – Canada), Deutscher Wetterdienst (through Bright Sky), SMHI (CC BY 4.0), the Finnish Meteorological Institute (CC BY 4.0), NASA FIRMS, the U.S. Geological Survey (earthquakes), the U.S. Drought Monitor (NDMC, USDA and NOAA), the US EPA (UV index and AirNow air quality), the National Interagency Fire Center (wildfire perimeters), the Tennessee Division of Forestry, Texas A&amp;M Forest Service, Florida Forest Service, Oklahoma Forestry Services, Mississippi Forestry Commission, Arkansas Department of Agriculture Forestry Division, Washington Department of Natural Resources, Bureau of Land Management and US Census Bureau (burn bans), OpenStreetMap contributors and OpenFreeMap (the Android base map), and, with your own API key, Tomorrow.io, OpenWeather and WeatherAPI.com.</footer>
-</main></body></html>
+</div>
+</body></html>
